@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Love Quest ❤️ — How well do you know each other?</title>
+  <meta name="description" content="Love Quest is a playful compatibility game for couples, crushes and friends. Create a quest, share the link, compare your answers. Everything stays on your device.">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#170b24">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Love Quest">
+  <meta property="og:title" content="Love Quest ❤️">
+  <meta property="og:description" content="How well do you really know each other? Take the quest together.">
+  <meta property="og:type" content="website">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <meta property="og:image" content="assets/icons/icon-512.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* Set the theme before first paint to avoid a flash. */
+    (function () {
+      try {
+        var prefs = JSON.parse(localStorage.getItem('lq.prefs.v1') || '{}');
+        var mode = prefs.theme || 'dark';
+        if (mode === 'system') {
+          mode = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        }
+        document.documentElement.setAttribute('data-theme', mode === 'light' ? 'light' : 'dark');
+      } catch (e) { /* stay on the dark default */ }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#view">Skip to content</a>
+
+  <div class="bg-hearts" id="bgHearts" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="topbar glass" id="topbar">
+      <a class="brand" href="#/home" aria-label="Love Quest home">
+        <span class="brand-mark" aria-hidden="true">❤️</span>
+        <span class="brand-text">
+          <span class="brand-name">Love Quest</span>
+          <span class="brand-tag">Know each other</span>
+        </span>
+      </a>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="themeToggle" type="button" data-action="toggle-theme" aria-label="Switch theme" title="Switch theme">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        </button>
+        <a class="avatar-chip" id="accountBtn" href="#/profile" aria-label="Your profile">
+          <span class="avatar avatar-sm" id="accountAvatar">💜</span>
+          <span class="account-name" id="accountName">Guest</span>
+        </a>
+      </div>
+    </header>
+
+    <main id="view" class="view" tabindex="-1">
+      <noscript><p class="card glass">Love Quest needs JavaScript to run. Please enable it in your browser.</p></noscript>
+    </main>
+
+    <nav class="tabbar glass" id="tabbar" aria-label="Main navigation">
+      <a class="tab" href="#/home" data-route="home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg>
+        <span>Home</span>
+      </a>
+      <a class="tab" href="#/create" data-route="create">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+        <span>Create</span>
+      </a>
+      <a class="tab" href="#/join" data-route="join">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 14.5 14.5 9.5"/><path d="M7 17a4 4 0 0 1 0-5.7l2.3-2.3"/><path d="M17 7a4 4 0 0 1 0 5.7l-2.3 2.3"/></svg>
+        <span>Join</span>
+      </a>
+      <a class="tab" href="#/quests" data-route="quests">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10a2 2 0 0 1 2 2v14l-7-3-7 3V6a2 2 0 0 1 2-2Z"/><path d="M9 9h6M9 12.5h4"/></svg>
+        <span>Quests</span>
+      </a>
+      <a class="tab" href="#/results" data-route="results">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.4-7.5-9.4A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7.5 3c0 5-7.5 9.4-7.5 9.4Z"/></svg>
+        <span>Results</span>
+      </a>
+      <a class="tab" href="#/profile" data-route="profile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.7"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
+        <span>Profile</span>
+      </a>
+      <a class="tab" href="#/settings" data-route="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6h.09A1.7 1.7 0 0 0 10 3.04V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15 4.6a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9v.09a1.7 1.7 0 0 0 1.56 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z"/></svg>
+        <span>Settings</span>
+      </a>
+    </nav>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="modalRoot"></div>
+
+  <script src="assets/js/questions.js"></script>
+  <script src="assets/js/matching.js"></script>
+  <script src="assets/js/database.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/storage-adapter.js"></script>
+  <script src="assets/js/quests.js"></script>
+  <script src="assets/js/sharing.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

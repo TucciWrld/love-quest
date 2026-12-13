@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Love Quest">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#240c38"/>
+      <stop offset="0.55" stop-color="#3d103f"/>
+      <stop offset="1" stop-color="#6d1b4d"/>
+    </linearGradient>
+    <linearGradient id="heart" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffb2cb"/>
+      <stop offset="0.55" stop-color="#ff5c8a"/>
+      <stop offset="1" stop-color="#ff2f5e"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="368" cy="112" r="150" fill="#ff5c8a" opacity="0.18"/>
+  <path d="M256 392C150 322 96 266 96 196c0-52 40-88 88-88 30 0 56 16 72 40 16-24 42-40 72-40 48 0 88 36 88 88 0 70-54 126-160 196Z" fill="url(#heart)"/>
+  <ellipse cx="196" cy="164" rx="34" ry="24" fill="#ffe3ef" opacity="0.55" transform="rotate(-28 196 164)"/>
+</svg>
